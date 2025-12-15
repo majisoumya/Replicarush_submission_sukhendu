@@ -1,0 +1,133 @@
+/*
+ * CYPHER.IO CUSTOM STYLES (styles.css equivalent)
+ *
+ * This block contains all the custom CSS necessary for the
+ * premium dark mode, neon accents, and aesthetic effects.
+ *
+ * The file assumes Tailwind CSS is linked in the HTML.
+ */
+
+/* CSS Variables based on Brand Identity */
+:root {
+    --color-bg-dark: #08080A;      /* Deep Black */
+    --color-text-neon: #00F8FF;    /* Electric Teal Neon */
+    --color-text-silver: #A0A0A0;  /* Muted Silver/Grey */
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* Base Body Styles */
+body {
+    background-color: var(--color-bg-dark);
+    color: white;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: none; /* Custom Cursor Effect Setup */
+}
+
+/* Utility Styles for Customization */
+.font-display { font-family: var(--font-display); }
+.text-neon { color: var(--color-text-neon); }
+.text-silver { color: var(--color-text-silver); }
+
+/* 1. CYPHER Logo Concept (CSS-only) */
+.cypher-logo {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    position: relative;
+    transform: rotate(45deg);
+    animation: logo-spin 10s linear infinite;
+}
+.cypher-logo::before, .cypher-logo::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--color-text-neon);
+    border-radius: 4px;
+    opacity: 0.8;
+    transition: all 0.3s;
+}
+.cypher-logo::before {
+    transform: scale(0.7);
+}
+.cypher-logo:hover::before {
+     transform: scale(1.0);
+}
+@keyframes logo-spin {
+    to { transform: rotate(405deg); }
+}
+
+/* 2. Glassmorphic Header */
+.glass-header {
+    background-color: rgba(8, 8, 10, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* For Safari support */
+    border-bottom: 1px solid rgba(0, 248, 255, 0.1);
+    transition: background-color 0.3s;
+}
+
+/* 3. Neon Button Styles */
+.btn-neon {
+    background: linear-gradient(45deg, #00BFFF, var(--color-text-neon));
+    color: var(--color-bg-dark);
+    font-weight: 700;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 0 10px rgba(0, 248, 255, 0.5);
+    overflow: hidden;
+    position: relative;
+}
+.btn-neon:hover {
+    box-shadow: 0 0 25px var(--color-text-neon), 0 0 5px #00BFFF;
+    transform: translateY(-2px);
+}
+
+/* 4. Feature Card (3D Tilt Effect) */
+.feature-card {
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+    transform-style: preserve-3d;
+    box-shadow: 0 0 10px rgba(0, 248, 255, 0.05);
+    background: linear-gradient(145deg, rgba(30, 30, 35, 0.9), rgba(10, 10, 15, 0.9));
+    border: 1px solid rgba(0, 248, 255, 0.15);
+}
+.feature-card:hover {
+    box-shadow: 0 0 30px rgba(0, 248, 255, 0.3);
+    border-color: var(--color-text-neon);
+}
+
+/* 5. Custom Animated Cursor */
+.cursor-dot, .cursor-circle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-text-neon);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+.cursor-circle {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-text-neon);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* 6. Process Timeline */
+.timeline-line {
+    background: linear-gradient(to right, rgba(0, 248, 255, 0.2), rgba(0, 248, 255, 0.6), rgba(0, 248, 255, 0.2));
+    height: 2px;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+}

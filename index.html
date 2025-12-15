@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency.io - AI Powered Reality</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* CHANGED: Light Theme Variables */
+            --bg-color: #ffffff;
+            --card-bg: #f8fafc; /* Very light grey for cards */
+            --text-main: #0f172a; /* Dark slate for main text */
+            --text-muted: #64748b; /* Medium grey for secondary text */
+            --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+            --accent-purple: #7c3aed;
+            --accent-blue: #3b82f6;
+            --border-color: #e2e8f0; /* Light grey border */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+        
+        .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbd5e1; /* Lighter border for outline btn */
+            color: var(--text-main); /* Dark text */
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline:hover {
+            border-color: var(--accent-purple);
+            background: #f8fafc;
+        }
+
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-padding { padding: 80px 0; }
+        
+        /* Navbar */
+        nav {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color); /* Updated border color */
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+        }
+        
+        .logo span {
+            background: var(--accent-purple);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .nav-links a:hover { color: var(--accent-purple); }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 0 60px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f3e8ff; /* Lighter purple bg */
+            color: var(--accent-purple);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .badge-dot { width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 800; /* Made slightly bolder */
+            color: var(--text-main);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.15rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 60px;
+        }
+
+        .trusted-by {
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 40px;
+        }
+        
+        .company-logos {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            color: #94a3b8; /* Lighter grey for logos */
+            font-weight: 600;
+            margin-top: 20px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Features Section 1 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .feature-content h2 { 
+            font-size: 2.5rem; 
+            margin-bottom: 20px; 
+            color: var(--text-main);
+        }
+        .feature-content p { color: var(--text-muted); margin-bottom: 30px; }
+
+        .check-list div {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--text-main); /* Darker text for readability */
+            font-weight: 500;
+        }
+        .check-icon { color: var(--accent-purple); font-weight: bold; }
+
+        .feature-image-placeholder {
+            background: #f1f5f9; /* Light grey placeholder */
+            height: 400px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        /* Tailored Section */
+        .cards-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white; /* Pure white card */
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md); /* Added shadow for depth */
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 20px;
+        }
+
+        .icon-yellow { background: #fef3c7; color: #d97706; } /* Adjusted for light mode */
+        .icon-blue { background: #dbeafe; color: #2563eb; }
+
+        .card h3 { margin-bottom: 10px; font-size: 1.5rem; color: var(--text-main); }
+        .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+        .card a { color: var(--accent-purple); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 40px;
+            border: 1px solid var(--border-color); /* Added outer border */
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .comparison-table tr:last-child td { border-bottom: none; }
+
+        .comparison-table th { 
+            background: #f8fafc; /* Header background */
+            color: var(--text-muted); 
+            font-weight: 600; 
+            font-size: 0.8rem; 
+            text-transform: uppercase; 
+        }
+        
+        .highlight-col {
+            color: var(--accent-purple);
+            font-weight: 700;
+            background: #f5f3ff; /* Very light purple tint */
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            margin: 60px 0;
+            padding: 80px 20px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 60px 0;
+            font-size: 0.9rem;
+            background: #f8fafc; /* Slight footer background */
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .footer-col h4 { margin-bottom: 20px; font-weight: 700; color: var(--text-main); }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 10px; }
+        .footer-col a { color: var(--text-muted); text-decoration: none; }
+        .footer-col a:hover { color: var(--accent-purple); }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-main);
+            margin-top: 10px;
+        }
+        .newsletter-input:focus { outline: 2px solid var(--accent-purple); border-color: transparent; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .feature-grid, .cards-container, .footer-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <div class="logo"><span>A</span> Agency.io</div>
+            <div class="nav-links">
+                <a href="#">Services</a>
+                <a href="#">Process</a>
+                <a href="#">Work</a>
+                <a href="#">Pricing</a>
+            </div>
+            <a href="#" class="btn btn-primary">Book Call</a>
+        </nav>
+
+        <section class="hero">
+            <div class="badge"><span class="badge-dot"></span> Accepting new projects for Q1</div>
+            <h1>Turn your expertise into<br><span class="gradient-text">AI-powered Reality</span></h1>
+            <p>We help ambitious brands and startups design, build, and scale world-class digital products with a focus on comprehensive design and robust engineering.</p>
+            
+            <div class="hero-btns">
+                <a href="#" class="btn btn-primary">Start Project ✦</a>
+                <a href="#" class="btn btn-outline">▶ Watch Reel</a>
+            </div>
+
+            <div class="trusted-by">
+                <p style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; letter-spacing: 0.05em;">TRUSTED BY INNOVATIVE TEAMS</p>
+                <div class="company-logos">
+                    <span>Company A</span>
+                    <span>Startup B</span>
+                    <span>Enterprise C</span>
+                    <span>Tech D</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="feature-grid">
+                <div class="feature-content">
+                    <h2>Stop wrestling with legacy codebases</h2>
+                    <p>Our modern approach allows you to bypass technical debt and focus on what matters: delivering value to your customers.</p>
+                    <div class="check-list">
+                        <div><span class="check-icon">✓</span> Reduce development time by 50%</div>
+                        <div><span class="check-icon">✓</span> Pixel-perfect implementation</div>
+                        <div><span class="check-icon">✓</span> Enterprise-grade security</div>
+                        <div><span class="check-icon">✓</span> Scalable architecture default</div>
+                    </div>
+                </div>
+                <div class="feature-image-placeholder">
+                    <div style="text-align:center; color:#94a3b8;">
+                        <div style="font-size:3rem;">📊</div>
+                        <div>System Architecture</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <h2>Tailored for every stage</h2>
+                <p style="color: var(--text-muted); margin-top: 10px;">Whether you are just starting out or scaling up, we have the specialized workflows to support your growth.</p>
+            </div>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-icon icon-yellow">⚡</div>
+                    <h3>Startups</h3>
+                    <p>Move fast and break nothing. Get your MVP to market in record time with our rapid deployment pipelines.</p>
+                    <a href="#">Learn more →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon icon-blue">🛡</div>
+                    <h3>Enterprises</h3>
+                    <p>Robust, compliant, and scalable. We build systems that can handle millions of users from day one.</p>
+                    <a href="#">Learn more →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <h2>Why choose us?</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr class="comparison-header">
+                        <th>Criteria</th>
+                        <th>Agencies</th>
+                        <th>Freelancers</th>
+                        <th class="highlight-col">Agency.io</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Delivery Speed</td>
+                        <td>Slow (Months)</td>
+                        <td>Inconsistent</td>
+                        <td class="highlight-col">Rapid (Weeks)</td>
+                    </tr>
+                    <tr>
+                        <td>Code Quality</td>
+                        <td>Variable</td>
+                        <td>Variable</td>
+                        <td class="highlight-col">Standardized & Audited</td>
+                    </tr>
+                    <tr>
+                        <td>Design</td>
+                        <td>Outsourced</td>
+                        <td>Limited</td>
+                        <td class="highlight-col">In-house Expert Choice</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="cta-section">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Ready to build the future?</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Join hundreds of founders and enterprise leaders who trust us with their digital transformation.</p>
+            <a href="#" class="btn btn-primary">Book your consultation</a>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px;"><span>A</span> Agency.io</div>
+                    <p style="color: var(--text-muted);">Crafting digital experiences with precision and passion.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Stay Included</h4>
+                    <p style="color: var(--text-muted); font-size: 0.8rem;">Subscribe to our newsletter.</p>
+                    <input type="email" placeholder="Enter your email" class="newsletter-input">
+                </div>
+            </div>
+            <div style="margin-top: 60px; color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--border-color); padding-top: 20px;">
+                © 2024 Agency.io. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYPHER.IO - The Code of Tomorrow, Engineered Today.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* CSS Variables based on Brand Identity */
+        :root {
+            --color-bg-dark: #08080A;      /* Deep Black */
+            --color-text-neon: #00F8FF;    /* Electric Teal Neon */
+            --color-text-light: #F8F9FA;   /* Adjusted near-white for clarity */
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        /* Base Body Styles */
+        body {
+            background-color: var(--color-bg-dark);
+            color: white;
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Utility Styles for Customization */
+        .font-display { font-family: var(--font-display); }
+        .text-neon { color: var(--color-text-neon); }
+        .text-white-force { color: var(--color-text-light); } /* New utility for maximum white visibility */
+
+        /* 1. CYPHER Logo Concept (CSS-only) */
+        .cypher-logo {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            position: relative;
+            transform: rotate(45deg);
+            animation: logo-spin 10s linear infinite;
+        }
+        .cypher-logo::before, .cypher-logo::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--color-text-neon);
+            border-radius: 4px;
+            opacity: 0.8;
+            transition: all 0.3s;
+        }
+        .cypher-logo::before { transform: scale(0.7); }
+        .cypher-logo:hover::before { transform: scale(1.0); }
+        @keyframes logo-spin {
+            to { transform: rotate(405deg); }
+        }
+
+        /* 2. Glassmorphic Header */
+        .glass-header {
+            background-color: rgba(8, 8, 10, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 248, 255, 0.1);
+            transition: background-color 0.3s;
+        }
+
+        /* 3. Neon Button Styles */
+        .btn-neon {
+            background: linear-gradient(45deg, #00BFFF, var(--color-text-neon));
+            color: var(--color-bg-dark);
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 0 10px rgba(0, 248, 255, 0.5);
+            overflow: hidden;
+            position: relative;
+        }
+        .btn-neon:hover {
+            box-shadow: 0 0 25px var(--color-text-neon), 0 0 5px #00BFFF;
+            transform: translateY(-2px);
+        }
+
+        /* 4. Feature Card (3D Tilt Effect) */
+        .feature-card {
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+            transform-style: preserve-3d;
+            box-shadow: 0 0 10px rgba(0, 248, 255, 0.05);
+            background: linear-gradient(145deg, rgba(30, 30, 35, 0.9), rgba(10, 10, 15, 0.9));
+            border: 1px solid rgba(0, 248, 255, 0.15);
+        }
+        .feature-card:hover {
+            box-shadow: 0 0 30px rgba(0, 248, 255, 0.3);
+            border-color: var(--color-text-neon);
+        }
+
+        /* 5. Custom Animated Cursor */
+        .cursor-dot, .cursor-circle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--color-text-neon);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .cursor-circle {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--color-text-neon);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* 6. Process Timeline */
+        .timeline-line {
+            background: linear-gradient(to right, rgba(0, 248, 255, 0.2), rgba(0, 248, 255, 0.6), rgba(0, 248, 255, 0.2));
+            height: 2px;
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-circle" id="cursor-circle"></div>
+
+    <header class="fixed top-0 left-0 right-0 z-50 py-5 glass-header" id="main-header">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2 text-3xl font-display text-white">
+                <span class="cypher-logo"></span>
+                <span class="tracking-widest">CYPHER.IO</span>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 text-sm font-body text-white-force" id="nav-links">
+                <a href="#solutions" class="hover:text-neon transition duration-300 hover:scale-105">Services</a>
+                <a href="#process" class="hover:text-neon transition duration-300 hover:scale-105">Process</a>
+                <a href="#showcase" class="hover:text-neon transition duration-300 hover:scale-105">Work</a>
+                <a href="#pricing" class="hover:text-neon transition duration-300 hover:scale-105">Pricing</a>
+            </nav>
+
+            <a href="#contact" class="btn-neon px-6 py-2 rounded-full hidden md:block" id="cta-header">
+                Book Call
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="relative h-screen flex items-center justify-center overflow-hidden" id="hero-section">
+            <div class="absolute inset-0 z-0 bg-black opacity-30"></div>
+            <div id="parallax-bg" class="absolute inset-0 bg-[url('https://source.unsplash.com/random/1920x1080/?tech,abstract')] bg-cover bg-center opacity-10 blur-sm"></div>
+            
+            <div class="container mx-auto px-6 z-10 text-center space-y-8">
+                <p class="text-lg font-body text-neon opacity-0" id="hero-tagline">
+                    <span class="inline-block py-1 px-3 border border-neon rounded-full tracking-wider">INITIATE: Accepting new projects for Q1</span>
+                </p>
+                <h1 class="text-6xl md:text-8xl font-display font-bold leading-tight opacity-0" id="hero-headline">
+                    Turn your expertise into <br> 
+                    <span class="text-neon tracking-wider">AI-powered Reality</span>
+                </h1>
+                <p class="text-xl text-white-force max-w-3xl mx-auto opacity-0" id="hero-subtext">
+                    We help ambitious brands and startups design, build, and scale world-class digital products with a focus on comprehensive design and robust engineering.
+                </p>
+                <div class="flex justify-center space-x-4 opacity-0" id="hero-actions">
+                    <a href="#start" class="btn-neon px-8 py-3 rounded-full uppercase tracking-widest">
+                        Start Project &rarr;
+                    </a>
+                    <a href="#watch" class="bg-transparent text-white-force border border-white-force/50 px-8 py-3 rounded-full hover:border-neon transition duration-300">
+                        Watch Reel &rsaquo;
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gray-900" id="trust-section">
+            <div class="container mx-auto px-6 text-center">
+                <p class="text-sm uppercase tracking-widest text-white-force/70 mb-8 opacity-0" id="trust-text">TRUSTED BY INNOVATIVE TEAMS</p>
+                <div class="flex justify-center flex-wrap gap-8 md:gap-16 opacity-0" id="logo-grid">
+                    <span class="text-xl font-body text-white-force/70 hover:text-white transition duration-300 opacity-70 hover:opacity-100">Company A</span>
+                    <span class="text-xl font-body text-white-force/70 hover:text-white transition duration-300 opacity-70 hover:opacity-100">Startup B</span>
+                    <span class="text-xl font-body text-white-force/70 hover:text-white transition duration-300 opacity-70 hover:opacity-100">Enterprise C</span>
+                    <span class="text-xl font-body text-white-force/70 hover:text-white transition duration-300 opacity-70 hover:opacity-100">Tech D</span>
+                    <span class="text-xl font-body text-white-force/70 hover:text-white transition duration-300 opacity-70 hover:opacity-100">Global E</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32" id="legacy-section">
+            <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+                
+                <div class="space-y-6 opacity-0" id="legacy-text">
+                    <h2 class="text-5xl font-display font-bold leading-tight">
+                        Stop wrestling with <span class="text-neon">legacy codebases</span>
+                    </h2>
+                    <p class="text-lg text-white-force max-w-full">
+                        Our modern approach allows you to bypass technical debt and focus on what matters: delivering value to your customers. We handle the complexity so you don't have to.
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-xl feature-card opacity-0" id="legacy-card">
+                    <div class="mb-6 flex items-center justify-between">
+                        <div class="h-12 w-12 bg-neon rounded-lg shadow-neon-lg"></div>
+                    </div>
+                    
+                    <ul class="space-y-4 text-lg font-body">
+                        <li class="flex items-start">
+                            <span class="text-neon text-xl mr-3">&check;</span>
+                            <span class="text-white">Reduce development time by **50%**</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-neon text-xl mr-3">&check;</span>
+                            <span class="text-white">Pixel-perfect implementation</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-neon text-xl mr-3">&check;</span>
+                            <span class="text-white">Enterprise-grade security</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-neon text-xl mr-3">&check;</span>
+                            <span class="text-white">Scalable architecture default</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 bg-gray-900" id="stages-section">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl font-display font-bold mb-4 opacity-0" id="stages-headline">
+                    Tailored for <span class="text-neon">every stage</span>
+                </h2>
+                <p class="text-lg text-white-force max-w-3xl mx-auto opacity-0" id="stages-subtext">
+                    Whether you are just starting out or scaling up, we have the specialized workflows to support your growth.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="p-10 rounded-xl feature-card opacity-0" id="stage-card-1">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="text-3xl text-neon">⚡</span>
+                            <h3 class="text-2xl font-display font-bold">Startups</h3>
+                        </div>
+                        <p class="text-white-force mb-6">
+                            Move fast and break nothing. Get your MVP to market in record time with our rapid deployment pipelines.
+                        </p>
+                        <a href="#" class="text-neon hover:underline font-body font-semibold flex items-center space-x-1">
+                            Learn more &rarr;
+                        </a>
+                    </div>
+
+                    <div class="p-10 rounded-xl feature-card opacity-0" id="stage-card-2">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="text-3xl text-neon">🌐</span>
+                            <h3 class="text-2xl font-display font-bold">Enterprises</h3>
+                        </div>
+                        <p class="text-white-force mb-6">
+                            Robust, compliant, and scalable. We build systems that can handle millions of users from day one.
+                        </p>
+                        <a href="#" class="text-neon hover:underline font-body font-semibold flex items-center space-x-1">
+                            Learn more &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32" id="process-section">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-display font-bold text-center mb-20 opacity-0" id="process-headline">
+                    How we work
+                </h2>
+
+                <div class="relative flex justify-between items-start text-center">
+                    <div class="timeline-line hidden md:block" id="process-line"></div>
+
+                    <div class="process-step w-1/3 md:w-1/4 z-10 space-y-3 opacity-0" id="step-1">
+                        <div class="h-12 w-12 bg-neon rounded-full mx-auto flex items-center justify-center text-xl font-bold text-gray-900">01</div>
+                        <h4 class="text-xl font-display text-white mt-4">Discover</h4>
+                        <p class="text-white-force text-sm max-w-xs mx-auto">We deep dive to understand your business goals and map out product requirements to find the perfect solution.</p>
+                    </div>
+
+                    <div class="process-step w-1/3 md:w-1/4 z-10 space-y-3 opacity-0" id="step-2">
+                        <div class="h-12 w-12 bg-neon rounded-full mx-auto flex items-center justify-center text-xl font-bold text-gray-900">02</div>
+                        <h4 class="text-xl font-display text-white mt-4">Design</h4>
+                        <p class="text-white-force text-sm max-w-xs mx-auto">Our UI/UX experts craft stunning, user-centric interfaces that align with your brand identity.</p>
+                    </div>
+
+                    <div class="process-step w-1/3 md:w-1/4 z-10 space-y-3 opacity-0" id="step-3">
+                        <div class="h-12 w-12 bg-neon rounded-full mx-auto flex items-center justify-center text-xl font-bold text-gray-900">03</div>
+                        <h4 class="text-xl font-display text-white mt-4">Build</h4>
+                        <p class="text-white-force text-sm max-w-xs mx-auto">We develop your product using modern tech stacks, ensuring performance, accessibility, and scalability.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 bg-gray-900" id="comparison-section">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-display font-bold text-center mb-16 opacity-0" id="comparison-headline">
+                    Why choose us?
+                </h2>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse table-auto text-sm" id="comparison-table">
+                        <thead>
+                            <tr class="uppercase text-white-force/70 border-b border-neon/30">
+                                <th class="py-4 px-6 font-display font-normal">CRITERIA</th>
+                                <th class="py-4 px-6 font-display font-normal">Agencies</th>
+                                <th class="py-4 px-6 font-display font-normal">Freelancers</th>
+                                <th class="py-4 px-6 font-display font-bold bg-neon/10 text-neon">Agency.io</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-700 hover:bg-gray-800 transition duration-300">
+                                <td class="py-4 px-6 font-semibold">Delivery Speed</td>
+                                <td class="py-4 px-6 text-white-force/70">Slow</td>
+                                <td class="py-4 px-6 text-white-force/70">Variable</td>
+                                <td class="py-4 px-6 text-neon font-bold bg-neon/10">Rapid & Audited</td>
+                            </tr>
+                            <tr class="border-b border-gray-700 hover:bg-gray-800 transition duration-300">
+                                <td class="py-4 px-6 font-semibold">Design</td>
+                                <td class="py-4 px-6 text-white-force/70">Outsourced</td>
+                                <td class="py-4 px-6 text-white-force/70">Limited</td>
+                                <td class="py-4 px-6 text-neon font-bold bg-neon/10">In-house Expert Choice</td>
+                            </tr>
+                            <tr class="border-b border-gray-700 hover:bg-gray-800 transition duration-300">
+                                <td class="py-4 px-6 font-semibold">Scalability</td>
+                                <td class="py-4 px-6 text-white-force/70">Often Overlooked</td>
+                                <td class="py-4 px-6 text-white-force/70">Rarely Priority</td>
+                                <td class="py-4 px-6 text-neon font-bold bg-neon/10">Built-in Foundation</td>
+                            </tr>
+                            <tr class="hover:bg-gray-800 transition duration-300">
+                                <td class="py-4 px-6 font-semibold">Pricing</td>
+                                <td class="py-4 px-6 text-white-force/70">Premium</td>
+                                <td class="py-4 px-6 text-white-force/70">Inconsistent</td>
+                                <td class="py-4 px-6 text-neon font-bold bg-neon/10">Standardized & Audited</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32" id="cta-section">
+            <div class="container mx-auto px-6 text-center space-y-6 opacity-0" id="cta-content">
+                <h2 class="text-5xl md:text-6xl font-display font-bold leading-tight">
+                    Ready to build the future?
+                </h2>
+                <p class="text-xl text-white-force max-w-4xl mx-auto">
+                    Join hundreds of founders and enterprise leaders who trust us with their digital transformation.
+                </p>
+                <a href="#consultation" class="btn-neon px-12 py-4 rounded-full text-xl uppercase tracking-widest block w-fit mx-auto">
+                    Book your consultation &rarr;
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 border-t border-neon/10 pt-16 pb-8" id="main-footer">
+        <div class="container mx-auto px-6 grid grid-cols-2 md:grid-cols-5 gap-10 text-sm">
+            
+            <div class="col-span-2 space-y-4">
+                <div class="flex items-center space-x-2 text-2xl font-display text-white">
+                    <span class="cypher-logo"></span>
+                    <span class="tracking-widest">CYPHER.IO</span>
+                </div>
+                <p class="text-white-force/70 max-w-xs">
+                    Crafting digital experiences with precision and passion. Based in San Francisco, working globally.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="text-white font-semibold">Company</h4>
+                <ul class="space-y-2 text-white-force/70">
+                    <li><a href="#" class="hover:text-neon transition">About</a></li>
+                    <li><a href="#" class="hover:text-neon transition">Careers</a></li>
+                    <li><a href="#" class="hover:text-neon transition">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="text-white font-semibold">Resources</h4>
+                <ul class="space-y-2 text-white-force/70">
+                    <li><a href="#" class="hover:text-neon transition">Case Studies</a></li>
+                    <li><a href="#" class="hover:text-neon transition">Help Center</a></li>
+                    <li><a href="#" class="hover:text-neon transition">Design System</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-4 col-span-2 md:col-span-1">
+                <h4 class="text-white font-semibold">Stay Included</h4>
+                <p class="text-white-force/70">Subscribe to our newsletter for the latest design trends.</p>
+                <form class="flex border border-gray-700 rounded-lg overflow-hidden focus-within:border-neon transition duration-300">
+                    <input type="email" placeholder="Enter your email" class="flex-grow bg-gray-800 text-white-force p-3 focus:outline-none" required>
+                    <button type="submit" class="bg-neon text-gray-900 px-4 hover:bg-white transition duration-300">
+                        &rarr;
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 mt-10 border-t border-gray-700/50 pt-5 text-center">
+            <p class="text-xs text-white-force/70">
+                &copy; 2024 Agency.io, All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // --- 1. Page Load Animation (Intro Sequence) ---
+            const tl = gsap.timeline({ defaults: { duration: 1, ease: "power3.out" } });
+            
+            tl.from("#hero-section", { opacity: 0, scale: 1.05, duration: 1.5 })
+              .from("#hero-tagline", { y: 20, opacity: 0 }, "<0.5")
+              .from("#hero-headline", { y: 30, opacity: 0, duration: 1 }, "<0.3")
+              .from("#hero-subtext", { y: 20, opacity: 0 }, "<0.3")
+              .from("#hero-actions a", { opacity: 0, y: 10, stagger: 0.2 }, "<0.3")
+              .from("#main-header", { y: -100, opacity: 0, duration: 0.8 }, 0);
+
+            // --- 2. Custom Cursor Effect (WOW Factor) ---
+            const cursorDot = document.getElementById('cursor-dot');
+            const cursorCircle = document.getElementById('cursor-circle');
+            
+            gsap.set([cursorDot, cursorCircle], { opacity: 1 }); // Show cursor after load
+
+            document.addEventListener('mousemove', (e) => {
+                gsap.to(cursorDot, { x: e.clientX, y: e.clientY, duration: 0.1, ease: "power2.out" });
+                gsap.to(cursorCircle, { x: e.clientX, y: e.clientY, duration: 0.4, ease: "power2.out" });
+            });
+
+            // --- 3. Header Scroll Behavior (Subtle Shrink) ---
+            ScrollTrigger.create({
+                trigger: "body",
+                start: "top top",
+                end: 99999,
+                onUpdate: (self) => {
+                    const scroll = self.scroll();
+                    const header = document.getElementById('main-header');
+                    if (scroll > 100) {
+                        gsap.to(header, { padding: '8px 0', duration: 0.3, ease: 'power1.out' });
+                        header.classList.add('shadow-xl');
+                    } else {
+                        gsap.to(header, { padding: '20px 0', duration: 0.3, ease: 'power1.out' });
+                        header.classList.remove('shadow-xl');
+                    }
+                }
+            });
+
+            // --- 4. Section Reveal Animations (On Scroll) ---
+            const revealElements = [
+                '#trust-text', '#logo-grid', 
+                '#legacy-text', '#legacy-card', 
+                '#stages-headline', '#stages-subtext', '#stage-card-1', '#stage-card-2',
+                '#process-headline', '#step-1', '#step-2', '#step-3',
+                '#comparison-headline', '#comparison-table',
+                '#cta-content'
+            ];
+
+            revealElements.forEach(selector => {
+                gsap.from(selector, {
+                    scrollTrigger: {
+                        trigger: selector,
+                        start: "top 85%",
+                        end: "top 70%",
+                        toggleActions: "play none none reverse",
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 1.2,
+                    ease: "power3.out",
+                    stagger: 0.1 
+                });
+            });
+
+            // --- 5. Interactive Cards (3D Tilt Effect) ---
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * 10; // Max 10 deg tilt
+                    const rotateY = ((centerX - x) / centerX) * 10;
+
+                    gsap.to(card, {
+                        rotationX: rotateX,
+                        rotationY: rotateY,
+                        scale: 1.02,
+                        duration: 0.3,
+                        ease: 'power1.out'
+                    });
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, {
+                        rotationX: 0,
+                        rotationY: 0,
+                        scale: 1,
+                        duration: 0.5,
+                        ease: 'elastic.out(1, 0.5)' // Snap back effect
+                    });
+                });
+            });
+
+            // --- 6. Parallax Scroll Effect on Hero BG ---
+            gsap.to("#parallax-bg", {
+                yPercent: 10, // Move background 10% faster/slower than scroll
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#hero-section",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true,
+                }
+            });
+
+             // --- 7. Timeline Line Animation ---
+             gsap.from("#process-line", {
+                width: "0%",
+                duration: 2,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: "#process-section",
+                    start: "top 70%",
+                    end: "bottom center",
+                    toggleActions: "play none none none"
+                }
+            });
+        });
+    </script>
+</body>
+</html>
